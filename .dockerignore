@@ -1,4 +1,4 @@
-# The image installs its own dependencies (npm ci) and builds dist itself.
+# The image installs its own dependencies (bun install) and builds dist itself.
 node_modules
 dist
 .astro

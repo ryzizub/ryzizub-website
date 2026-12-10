@@ -18,7 +18,17 @@ const config = {
 		gde: 'Flutter & Firebase GDE',
 		community: 'DevFest.cz organizer',
 		/** For search engines and the structured data. */
-		knowsAbout: ['Flutter', 'Dart', 'Firebase', 'AI agents', 'Claude Code', 'Genkit', 'Node.js', 'Google Cloud', 'Astro'],
+		knowsAbout: [
+			'Flutter',
+			'Dart',
+			'Firebase',
+			'AI agents',
+			'Claude Code',
+			'Genkit',
+			'Node.js',
+			'Google Cloud',
+			'Astro',
+		],
 	},
 	site: {
 		url: 'https://ryzizub.com',
@@ -36,7 +46,10 @@ const config = {
 		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/dominik-simonik/' },
 		{ label: 'GitHub', href: 'https://github.com/ryzizub' },
 		{ label: 'X', href: 'https://x.com/ryzizub' },
-		{ label: 'Nostr', href: 'https://primal.net/p/nprofile1qqsvsder6vl6smy0qxe9fvwu42sztvk2vkfjp9gdq3xj93qmt5w672gtfg93a' },
+		{
+			label: 'Nostr',
+			href: 'https://primal.net/p/nprofile1qqsvsder6vl6smy0qxe9fvwu42sztvk2vkfjp9gdq3xj93qmt5w672gtfg93a',
+		},
 		{ label: 'Instagram', href: 'https://www.instagram.com/ryzizub/' },
 	],
 	mastodon: 'https://mastodon.ryzizub.com/@ryzizub',
@@ -56,7 +69,8 @@ const config = {
 		},
 		ai: {
 			title: 'AI tooling I maintain.',
-			intro: "On Very Good Ventures' platform team I maintain our open-source AI tooling. It sets up coding agents with a team's standards.",
+			intro:
+				"On Very Good Ventures' platform team I maintain our open-source AI tooling. It sets up coding agents with a team's standards.",
 		},
 		websites: {
 			title: 'Websites I build.',
@@ -64,11 +78,13 @@ const config = {
 		},
 		quests: {
 			title: 'Running after hours.',
-			intro: 'In my free time I build my own apps and odd experiments, because building something is the fastest way I know to learn it.',
+			intro:
+				'In my free time I build my own apps and odd experiments, because building something is the fastest way I know to learn it.',
 		},
 		talks: {
 			title: 'Talks and articles.',
-			intro: '50+ talks on Flutter, Firebase and AI agents, and the write-ups that go with them. Want me to speak at your event? Email me.',
+			intro:
+				'50+ talks on Flutter, Firebase and AI agents, and the write-ups that go with them. Want me to speak at your event? Email me.',
 		},
 		contact: {
 			title: 'Building something? Say hi',
@@ -77,7 +93,8 @@ const config = {
 	speaking: {
 		/** In person, from the GDE activity export (Identity page, section 8c). */
 		countries: ['Czechia', 'Germany', 'USA', 'Italy', 'Croatia', 'Poland', 'Morocco'],
-		stages: 'FlutterCon USA, FlutterCon Europe, mDevCamp, DevFest.cz, DevFests in Casablanca, Pisa, Zagreb and Gela, and Flutter on Air.',
+		stages:
+			'FlutterCon USA, FlutterCon Europe, mDevCamp, DevFest.cz, DevFests in Casablanca, Pisa, Zagreb and Gela, and Flutter on Air.',
 	},
 } as const;
 

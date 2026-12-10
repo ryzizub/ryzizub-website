@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { defineConfig, fontProviders } from 'astro/config';
 import config from './src/site.config';
 
 // https://astro.build/config

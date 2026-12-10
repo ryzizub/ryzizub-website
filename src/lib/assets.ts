@@ -1,9 +1,11 @@
-import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { ImageData } from '../components/AppIcon';
 
 // Logos, app icons and site screenshots, looked up by file name from the content JSON.
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/{logos,apps,sites}/*.{svg,png,jpg}', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/{logos,apps,sites}/*.{svg,png,jpg}', {
+	eager: true,
+});
 
 const byName = new Map<string, ImageMetadata>();
 for (const [path, mod] of Object.entries(files)) {
@@ -25,7 +27,10 @@ const DENSITIES = [1, 2, 3];
  * the image. A raster becomes WebP at that size for 1×, 2× and 3× screens, an
  * SVG stays as it is.
  */
-export async function sized(source: string | ImageMetadata, size: { width: number } | { height: number }): Promise<ImageData> {
+export async function sized(
+	source: string | ImageMetadata,
+	size: { width: number } | { height: number },
+): Promise<ImageData> {
 	const image = typeof source === 'string' ? asset(source) : source;
 	const ratio = image.width / image.height;
 	const width = 'width' in size ? size.width : Math.round(size.height * ratio);

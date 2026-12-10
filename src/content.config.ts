@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
-import { z } from 'astro/zod';
 import { file } from 'astro/loaders';
+import { z } from 'astro/zod';
 import { ICONS } from './lib/icons';
 
 const icon = z.enum(Object.keys(ICONS) as [keyof typeof ICONS, ...(keyof typeof ICONS)[]]);

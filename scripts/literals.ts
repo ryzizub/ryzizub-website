@@ -1,10 +1,20 @@
-// `npm run literals`: facts the site states live in src/site.config.ts (and the
+// `bun run literals`: facts the site states live in src/site.config.ts (and the
 // lists in src/content/*.json), never typed into a component or page. Fails on
 // any of them found in src outside the config.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const LITERALS = [/dominik@simonik\.me/, /ryzizub\.com/, /Šimoník/, /Simonik/i, /linkedin\.com/, /github\.com\/ryzizub/, /x\.com\/ryzizub/, /primal\.net/, /instagram\.com/];
+const LITERALS = [
+	/dominik@simonik\.me/,
+	/ryzizub\.com/,
+	/Šimoník/,
+	/Simonik/i,
+	/linkedin\.com/,
+	/github\.com\/ryzizub/,
+	/x\.com\/ryzizub/,
+	/primal\.net/,
+	/instagram\.com/,
+];
 const ALLOWED = new Set(['src/site.config.ts']);
 const EXTENSIONS = new Set(['.astro', '.ts', '.tsx', '.css']);
 

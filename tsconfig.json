@@ -21,6 +21,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react"
   },
-  "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "astro.config.ts", "eslint.config.ts"],
+  "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "astro.config.ts"],
   "exclude": ["dist"]
 }

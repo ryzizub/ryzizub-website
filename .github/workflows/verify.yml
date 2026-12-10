@@ -25,36 +25,38 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+
+      # The Bun version comes from packageManager in package.json.
+      - uses: oven-sh/setup-bun@v2.2.0
 
       - id: install
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       # Each check runs even when the one before it failed, so one red run
       # names every failing check.
       - name: astro check
-        run: npm run check
+        run: bun run check
 
-      - name: Cognitive complexity
+      - name: Biome (format and cognitive complexity)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run lint
+        run: bun run lint
 
       - name: No site fact typed outside the site config
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run literals
+        run: bun run literals
 
       - id: build
         name: Build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run build
+        run: bun run build
 
       - name: Install Chromium
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
 
       - name: Accessibility (axe, WCAG 2.2 AA)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: npm run a11y
+        run: bun run a11y
 
   docker:
     runs-on: ubuntu-latest

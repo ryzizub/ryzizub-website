@@ -20,24 +20,25 @@ The personal site of Dominik Šimoník, a mobile developer who ships. One static
 ## Quick start
 
 ```bash
-npm ci
-npm run dev
+bun install
+bun run dev
 ```
 
-Open http://localhost:4321. Node 24 (`.nvmrc`).
+Open http://localhost:4321. Bun installs and runs the scripts (`packageManager` in `package.json`); Node 26 runs Astro (`.nvmrc`).
 
 | Command            | What it does                                                   |
 | :----------------- | :------------------------------------------------------------- |
-| `npm run dev`      | Dev server                                                     |
-| `npm run build`    | Production build to `dist/`                                    |
-| `npm run preview`  | Serve `dist/` locally                                          |
-| `npm run check`    | Types in `.astro`, `.ts` and `.tsx`                            |
-| `npm run lint`     | Cognitive-complexity gate (ESLint + sonarjs)                   |
-| `npm run literals` | Fails on a site fact typed outside `src/site.config.ts`        |
-| `npm run a11y`     | axe (WCAG 2.2 AA) on `dist/` at desktop and phone width        |
-| `npm run verify`   | All checks, then build and a11y. Run it before every PR        |
+| `bun run dev`      | Dev server                                                     |
+| `bun run build`    | Production build to `dist/`                                    |
+| `bun run preview`  | Serve `dist/` locally                                          |
+| `bun run check`    | Types in `.astro`, `.ts` and `.tsx`                            |
+| `bun run lint`     | Biome: formatting, import order, cognitive complexity          |
+| `bun run format`   | Biome: apply formatting and import order                       |
+| `bun run literals` | Fails on a site fact typed outside `src/site.config.ts`        |
+| `bun run a11y`     | axe (WCAG 2.2 AA) on `dist/` at desktop and phone width        |
+| `bun run verify`   | All checks, then build and a11y. Run it before every PR        |
 
-`npm run a11y` uses Playwright's Chromium (`npx playwright install chromium`) or, without it, the Chrome on your machine.
+`bun run a11y` uses Playwright's Chromium (`bunx playwright install chromium`) or, without it, the Chrome on your machine.
 
 ## Editing content
 
@@ -83,7 +84,7 @@ Agents: `CLAUDE.md` and the path-scoped rules in `.claude/rules/`.
 
 ## CI
 
-`.github/workflows/verify.yml` runs on every PR and push to `main`: the checks above, then the Docker image is built, started and probed (the page, the 404, the share image, `robots.txt`, caching and security headers). Dependabot groups weekly npm, Actions and base-image updates.
+`.github/workflows/verify.yml` runs on every PR and push to `main`: the checks above, then the Docker image is built, started and probed (the page, the 404, the share image, `robots.txt`, caching and security headers). Dependabot groups weekly Bun, Actions and base-image updates.
 
 ## Deploy
 

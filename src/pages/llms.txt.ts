@@ -1,6 +1,7 @@
 // /llms.txt: the page as plain Markdown, for language models and agents (https://llmstxt.org).
+
+import { type CollectionEntry, getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import config from '../site.config';
 
 const sorted = <T extends { data: { order: number } }>(entries: T[]): T['data'][] =>
@@ -17,7 +18,8 @@ export const GET: APIRoute = async () => {
 	const talks = sorted(await getCollection('talks'));
 	const credentials = sorted(await getCollection('credentials'));
 
-	const talk = (t: CollectionEntry<'talks'>['data']) => `- ${t.href ? `[${t.title}](${t.href})` : t.title}: ${t.meta}. ${t.note}.`;
+	const talk = (t: CollectionEntry<'talks'>['data']) =>
+		`- ${t.href ? `[${t.title}](${t.href})` : t.title}: ${t.meta}. ${t.note}.`;
 
 	const text = [
 		`# ${person.name}`,

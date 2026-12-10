@@ -1,13 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm ci)",
-      "Bash(npm run verify)",
-      "Bash(npm run check)",
-      "Bash(npm run lint)",
-      "Bash(npm run literals)",
-      "Bash(npm run build)",
-      "Bash(npm run a11y)",
+      "Bash(bun install --frozen-lockfile)",
+      "Bash(bun run verify)",
+      "Bash(bun run check)",
+      "Bash(bun run lint)",
+      "Bash(bun run literals)",
+      "Bash(bun run build)",
+      "Bash(bun run a11y)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",

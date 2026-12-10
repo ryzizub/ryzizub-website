@@ -47,7 +47,16 @@ export function OgCard({ photo, arg }: Props) {
 		>
 			<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
 				<div style={{ display: 'flex', flexDirection: 'column' }}>
-					<div style={{ display: 'flex', alignItems: 'center', fontFamily: MONO, fontSize: 36, fontWeight: 700, letterSpacing: -0.7 }}>
+					<div
+						style={{
+							display: 'flex',
+							alignItems: 'center',
+							fontFamily: MONO,
+							fontSize: 36,
+							fontWeight: 700,
+							letterSpacing: -0.7,
+						}}
+					>
 						{person.name}
 						<div style={{ width: 17, height: 36, marginLeft: 9, borderRadius: 3, background: C.acc }} />
 					</div>
@@ -79,7 +88,14 @@ export function OgCard({ photo, arg }: Props) {
 					}}
 				>
 					<svg width="46" height="46" viewBox="0 0 24 24" style={{ marginRight: 26 }}>
-						<path d="M9 6l6 6-6 6" fill="none" stroke={C.chevron} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+						<path
+							d="M9 6l6 6-6 6"
+							fill="none"
+							stroke={C.chevron}
+							strokeWidth="2.6"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						/>
 					</svg>
 					<span style={{ color: C.acc }}>/build</span>
 					<span style={{ marginLeft: 42 }}>{arg}</span>
@@ -87,7 +103,16 @@ export function OgCard({ photo, arg }: Props) {
 				</div>
 			</div>
 
-			<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: MONO, fontSize: 24, color: C.mut }}>
+			<div
+				style={{
+					display: 'flex',
+					justifyContent: 'space-between',
+					alignItems: 'center',
+					fontFamily: MONO,
+					fontSize: 24,
+					color: C.mut,
+				}}
+			>
 				<div style={{ display: 'flex' }}>{highlights.join('  ·  ')}</div>
 				<div style={{ display: 'flex', color: C.ink }}>{new URL(site.url).host}</div>
 			</div>

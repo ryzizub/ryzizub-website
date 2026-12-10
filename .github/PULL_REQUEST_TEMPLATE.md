@@ -19,7 +19,7 @@ The repo is public: nothing internal in this text (CLAUDE.md).
 
 ## Files
 
-<!-- The notable files touched and why. Name any `npm run verify` check you skipped, and why. -->
+<!-- The notable files touched and why. Name any `bun run verify` check you skipped, and why. -->
 
 ## Type of Change
 
