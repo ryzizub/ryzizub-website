@@ -1,10 +1,11 @@
-// `npm run a11y`: axe on the built site (dist/) at desktop and phone width.
-// Fails on any WCAG 2.2 A/AA violation. Run `npm run build` first.
-import { createServer, type Server } from 'node:http';
+// `bun run a11y`: axe on the built site (dist/) at desktop and phone width.
+// Fails on any WCAG 2.2 A/AA violation. Run `bun run build` first.
+
 import { readFile } from 'node:fs/promises';
+import { createServer, type Server } from 'node:http';
 import path from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
-import { chromium, type Browser } from 'playwright';
+import { type Browser, chromium } from 'playwright';
 
 const DIST = path.resolve('dist');
 const PAGES = ['/', '/404.html'];

@@ -34,4 +34,4 @@ first and the board after, or ask; never let them drift silently.
   control that shows on keyboard focus. Everything stops under
   `prefers-reduced-motion`.
 - Touch targets at least 44 px, visible focus, text contrast 4.5:1.
-  `npm run a11y` must report no violations.
+  `bun run a11y` must report no violations.

@@ -13,7 +13,7 @@ in Notion: https://app.notion.com/p/ryzizub/Identity-411241c2436b812b93b4f17d922
 Read it before changing copy. A fact marked unconfirmed there does not ship.
 
 - Facts live in `src/site.config.ts` (said more than once) and
-  `src/content/*.json` (the lists). Components read them; `npm run literals`
+  `src/content/*.json` (the lists). Components read them; `bun run literals`
   fails on a fact typed into a component or page.
 - English only. First person in his voice: short, direct, no marketing words.
 - Never invent a number, date, title, client or claim. Talks are "50+", never

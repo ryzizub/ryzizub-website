@@ -2,12 +2,12 @@
 # per ecosystem. Security updates are on regardless of this file.
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
     groups:
-      npm-minor-patch:
+      bun-minor-patch:
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
@@ -18,7 +18,7 @@ updates:
       actions:
         patterns: ["*"]
 
-  # The node and nginx base images in the Dockerfile.
+  # The bun, node and nginx base images in the Dockerfile.
   - package-ecosystem: docker
     directory: /
     schedule:
