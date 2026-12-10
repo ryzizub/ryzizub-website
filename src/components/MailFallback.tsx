@@ -71,7 +71,10 @@ export default function MailFallback() {
 			{address && (
 				<div className={styles.toast}>
 					<p>
-						No mail app opened? Write to <span ref={addressRef} className={styles.addr}>{address}</span>
+						No mail app opened? Write to{' '}
+						<span ref={addressRef} className={styles.addr}>
+							{address}
+						</span>
 					</p>
 					<div className={styles.actions}>
 						<button type="button" className={styles.copy} onClick={copy}>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { IconName } from '../lib/icons';
-import Icon from './Icon';
 import styles from './BuildPalette.module.css';
+import Icon from './Icon';
 
 export interface Build {
 	title: string;
@@ -132,7 +132,10 @@ export default function BuildPalette({ builds, contactHref }: Props) {
 					<span className="chip">{current.hint}</span>
 					<div className={styles.descriptions}>
 						{builds.map((build, index) => (
-							<p key={build.arg} className={index === selected ? `${styles.description} ${styles.shown}` : styles.description}>
+							<p
+								key={build.arg}
+								className={index === selected ? `${styles.description} ${styles.shown}` : styles.description}
+							>
 								{build.description}
 							</p>
 						))}
