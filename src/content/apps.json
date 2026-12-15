@@ -25,7 +25,7 @@
 		"id": "openvibe",
 		"order": 3,
 		"name": "Openvibe",
-		"description": "Mastodon, Bluesky, Nostr and Threads in one app.",
+		"description": "Mastodon, Bluesky, Nostr and Threads in one app. We built it at Wolf, a startup accelerator in New York, in 2023.",
 		"role": "CTO",
 		"years": "2023 – 2024",
 		"icon": "openvibe.png"
