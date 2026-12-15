@@ -100,8 +100,19 @@
 		"logoMono": true
 	},
 	{
-		"id": "rag-genkit-firebase",
+		"id": "ai-in-flutter-panel",
 		"order": 10,
+		"kind": "talk",
+		"title": "Panel Discussion on AI in Flutter",
+		"note": "A panel at the Flutter Prague meetup",
+		"meta": "Flutter Prague · 31 Mar 2026",
+		"logo": "flutter.svg",
+		"logoHeight": 42,
+		"logoMono": true
+	},
+	{
+		"id": "rag-genkit-firebase",
+		"order": 11,
 		"kind": "article",
 		"title": "Set up RAG with Genkit and Firebase in 15 minutes",
 		"note": "With Denis Valášek, on dev.to",
@@ -113,7 +124,7 @@
 	},
 	{
 		"id": "genkit-demo-to-production",
-		"order": 11,
+		"order": 12,
 		"kind": "talk",
 		"title": "AI from demo to production with Firebase Genkit",
 		"note": "With Denis Valášek",
@@ -124,7 +135,7 @@
 	},
 	{
 		"id": "scrollviews",
-		"order": 12,
+		"order": 13,
 		"kind": "talk",
 		"title": "Under the Hood of ScrollViews",
 		"note": "FlutterCon Europe and mDevCamp",
@@ -136,7 +147,7 @@
 	},
 	{
 		"id": "empowering-flutter-ai",
-		"order": 13,
+		"order": 14,
 		"kind": "talk",
 		"title": "Empowering your Flutter app with AI",
 		"note": "DevFest Gela and GDG Wrocław",
@@ -146,7 +157,7 @@
 	},
 	{
 		"id": "genkit-devfest-croatia",
-		"order": 14,
+		"order": 15,
 		"kind": "talk",
 		"title": "Unlocking Innovation with Firebase Genkit",
 		"note": "In Zagreb",
