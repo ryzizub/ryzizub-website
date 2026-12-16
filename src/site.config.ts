@@ -7,7 +7,7 @@ const config = {
 	person: {
 		name: 'Dominik Šimoník',
 		handle: 'ryzizub',
-		/** The positioning line above the palette. */
+		/** The positioning line, on the action bar of the palette and the share card. */
 		headline: 'Mobile developer who ships.',
 		role: 'Technical Delivery Lead',
 		company: 'Very Good Ventures',

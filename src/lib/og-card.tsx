@@ -67,20 +67,21 @@ export function OgCard({ photo, arg }: Props) {
 				<img src={photo} width={132} height={132} style={{ borderRadius: 30, border: `2px solid ${C.line}` }} />
 			</div>
 
-			<div style={{ display: 'flex', flexDirection: 'column' }}>
-				<div style={{ display: 'flex', fontFamily: MONO, fontSize: 28, color: C.soft }}>
-					<span style={{ color: C.acc, marginRight: 16 }}>#</span>
-					{person.headline}
-				</div>
+			{/* The palette: its input line, then the action bar with the positioning line. */}
+			<div
+				style={{
+					display: 'flex',
+					flexDirection: 'column',
+					border: `2px solid ${C.line}`,
+					borderRadius: 28,
+					background: C.pan,
+				}}
+			>
 				<div
 					style={{
 						display: 'flex',
 						alignItems: 'center',
-						marginTop: 20,
 						padding: '30px 36px',
-						border: `2px solid ${C.line}`,
-						borderRadius: 28,
-						background: C.pan,
 						fontFamily: MONO,
 						fontSize: 76,
 						fontWeight: 800,
@@ -100,6 +101,17 @@ export function OgCard({ photo, arg }: Props) {
 					<span style={{ color: C.acc }}>/build</span>
 					<span style={{ marginLeft: 42 }}>{arg}</span>
 					<div style={{ width: 38, height: 76, marginLeft: 8, borderRadius: 4, background: C.acc }} />
+				</div>
+				<div
+					style={{
+						display: 'flex',
+						padding: '18px 36px 20px',
+						borderTop: `2px solid ${C.line}`,
+						fontSize: 28,
+						color: C.soft,
+					}}
+				>
+					{person.headline}
 				</div>
 			</div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
 import type { IconName } from '../lib/icons';
 import styles from './BuildPalette.module.css';
 import Icon from './Icon';
@@ -14,6 +14,8 @@ export interface Build {
 
 interface Props {
 	builds: Build[];
+	/** The positioning line, on the palette's action bar next to the main action. */
+	headline: string;
 	contactHref: string;
 }
 
@@ -39,8 +41,10 @@ function stepDelay(shown: number, full: number, first: boolean): number {
  * The hero: a command palette. It types through what he builds, then rests
  * on the first row. Picking a row stops the typing. Left untouched for
  * IDLE_MS, it types through again. No typing under reduced motion.
+ * The highlight glides to the picked row and the description swaps in place;
+ * both are CSS, driven by the --i index on the list.
  */
-export default function BuildPalette({ builds, contactHref }: Props) {
+export default function BuildPalette({ builds, headline, contactHref }: Props) {
 	const [selected, setSelected] = useState(0);
 	/** Letters of the argument shown; null means all of them. */
 	const [typed, setTyped] = useState<number | null>(null);
@@ -112,41 +116,42 @@ export default function BuildPalette({ builds, contactHref }: Props) {
 			</h1>
 			<div className={styles.split}>
 				<div className={styles.rows} role="group" aria-label="What I build">
-					{builds.map((build, index) => (
-						<button
-							key={build.arg}
-							type="button"
-							className={index === selected ? `${styles.row} ${styles.on}` : styles.row}
-							aria-pressed={index === selected}
-							onClick={() => pick(index)}
-						>
-							<span className={styles.icon} aria-hidden="true">
-								<Icon name={build.icon} />
-							</span>
-							<b>{build.title}</b>
-							<span className="sr">: {build.description}</span>
-						</button>
-					))}
-				</div>
-				<div className={styles.pane}>
-					<span className="chip">{current.hint}</span>
-					<div className={styles.descriptions}>
+					<div className={styles.list} style={{ '--i': selected, '--n': builds.length } as CSSProperties}>
+						<span className={styles.glide} aria-hidden="true" />
 						{builds.map((build, index) => (
-							<p
+							<button
 								key={build.arg}
-								className={index === selected ? `${styles.description} ${styles.shown}` : styles.description}
+								type="button"
+								className={index === selected ? `${styles.row} ${styles.on}` : styles.row}
+								aria-pressed={index === selected}
+								onClick={() => pick(index)}
 							>
-								{build.description}
-							</p>
+								<span className={styles.icon} aria-hidden="true">
+									<Icon name={build.icon} />
+								</span>
+								<b>{build.title}</b>
+								<span className="sr">: {build.description}</span>
+							</button>
 						))}
 					</div>
-					<a className={`btn ${styles.cta}`} href={contactHref}>
-						Contact me
-						<span className="key" aria-hidden="true">
-							<Icon name="enter" />
-						</span>
-					</a>
 				</div>
+				<div className={styles.pane}>
+					{builds.map((build, index) => (
+						<div key={build.arg} className={index === selected ? `${styles.item} ${styles.shown}` : styles.item}>
+							<span className="chip">{build.hint}</span>
+							<p className={styles.description}>{build.description}</p>
+						</div>
+					))}
+				</div>
+			</div>
+			<div className={styles.bar}>
+				<p className={styles.headline}>{headline}</p>
+				<a className="btn" href={contactHref}>
+					Contact me
+					<span className="key" aria-hidden="true">
+						<Icon name="enter" />
+					</span>
+				</a>
 			</div>
 		</div>
 	);
