@@ -51,7 +51,7 @@ Copy lives in data, not in components. Every fact follows Dominik's Identity pag
 | Credentials                                 | `src/content/credentials.json` + a mark in `src/assets/logos/` |
 | Shipped apps                                | `src/content/apps.json` + an icon in `src/assets/apps/`   |
 | Side quests                                 | `src/content/quests.json`                                 |
-| Talks and articles                          | `src/content/talks.json` + a logo in `src/assets/logos/`  |
+| Talks and articles                          | `src/content/talks.json`                                  |
 | The logo strip                              | `src/content/logos.json`                                  |
 | The photo                                   | `src/assets/profile.jpeg`                                 |
 

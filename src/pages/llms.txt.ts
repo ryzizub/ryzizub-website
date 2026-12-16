@@ -63,6 +63,8 @@ export const GET: APIRoute = async () => {
 		'',
 		...talks.map(talk),
 		'',
+		sections.talks.more,
+		'',
 		'## Contact',
 		'',
 		`- Email: ${person.email}`,

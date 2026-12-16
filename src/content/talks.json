@@ -6,9 +6,7 @@
 		"title": "Measuring What a Claude Code Skill Actually Adds",
 		"note": "On the Very Good Ventures blog",
 		"meta": "Article · 16 Nov 2026",
-		"href": "https://verygood.ventures/blog/evaluating-claude-code-skills-with-ablation/",
-		"logo": "vgv-logo.svg",
-		"logoHeight": 56
+		"href": "https://verygood.ventures/blog/evaluating-claude-code-skills-with-ablation/"
 	},
 	{
 		"id": "flutter-3-50-dart-3-14",
@@ -17,9 +15,7 @@
 		"title": "Flutter 3.50 and Dart 3.14: Why This Release Is a Big Deal",
 		"note": "On the Very Good Ventures blog",
 		"meta": "Article · 11 Nov 2026",
-		"href": "https://verygood.ventures/blog/flutter-3-50-dart-3-14/",
-		"logo": "vgv-logo.svg",
-		"logoHeight": 56
+		"href": "https://verygood.ventures/blog/flutter-3-50-dart-3-14/"
 	},
 	{
 		"id": "ai-printer-go-brrr",
@@ -28,9 +24,7 @@
 		"title": "AI Printer go brrr",
 		"note": "With Denis Valášek, about the AI sticker printer he built",
 		"meta": "DevFest.cz · 30 Oct 2026",
-		"href": "https://devfest.cz/talks/1294033",
-		"logo": "devfest-white.svg",
-		"logoHeight": 30
+		"href": "https://devfest.cz/talks/1294033"
 	},
 	{
 		"id": "best-practices-on-autopilot",
@@ -38,10 +32,7 @@
 		"kind": "talk",
 		"title": "Best Practices on Autopilot: How the Very Good AI Flutter Plugin Makes AI Write Code Your Way",
 		"note": "With Rui Alonso and Jorge Coca",
-		"meta": "FlutterCon Europe · 8 Oct 2026",
-		"logo": "fluttercon.png",
-		"logoHeight": 38,
-		"logoMono": true
+		"meta": "FlutterCon Europe · 8 Oct 2026"
 	},
 	{
 		"id": "vgv-ai-ecosystem",
@@ -49,10 +40,7 @@
 		"kind": "talk",
 		"title": "VGV's AI Ecosystem: Building an Integrated AI-Powered Development Stack for not just Flutter Teams",
 		"note": "With Very Good Ventures colleagues",
-		"meta": "FlutterCon Europe · 7 Oct 2026",
-		"logo": "fluttercon.png",
-		"logoHeight": 38,
-		"logoMono": true
+		"meta": "FlutterCon Europe · 7 Oct 2026"
 	},
 	{
 		"id": "flutter-pigeon",
@@ -61,9 +49,7 @@
 		"title": "Flutter Pigeon: Type-Safe Platform Channels in Production",
 		"note": "On the Very Good Ventures blog",
 		"meta": "Article · 23 Jul 2026",
-		"href": "https://verygood.ventures/blog/flutter-pigeon-type-safe-platform-channels/",
-		"logo": "vgv-logo.svg",
-		"logoHeight": 56
+		"href": "https://verygood.ventures/blog/flutter-pigeon-type-safe-platform-channels/"
 	},
 	{
 		"id": "integrated-ai-stack",
@@ -71,10 +57,7 @@
 		"kind": "talk",
 		"title": "Building an Integrated AI-Powered Development Stack",
 		"note": "With Very Good Ventures colleagues",
-		"meta": "FlutterCon USA · 16 Jul 2026",
-		"logo": "fluttercon.png",
-		"logoHeight": 38,
-		"logoMono": true
+		"meta": "FlutterCon USA · 16 Jul 2026"
 	},
 	{
 		"id": "viral-video-feed",
@@ -82,10 +65,7 @@
 		"kind": "talk",
 		"title": "Building a Production Viral Video Feed in Flutter",
 		"note": "With Hugo Walbecq",
-		"meta": "FlutterCon USA · 16 Jul 2026",
-		"logo": "fluttercon.png",
-		"logoHeight": 38,
-		"logoMono": true
+		"meta": "FlutterCon USA · 16 Jul 2026"
 	},
 	{
 		"id": "observable-flutter-92",
@@ -94,10 +74,7 @@
 		"title": "VGV's AI toolkit",
 		"note": "Observable Flutter #92, with Oscar Martin, hosted by Craig Labenz",
 		"meta": "YouTube · 10 Jul 2026",
-		"href": "https://www.youtube.com/live/zhiK0YLLIp0",
-		"logo": "flutter.svg",
-		"logoHeight": 42,
-		"logoMono": true
+		"href": "https://www.youtube.com/live/zhiK0YLLIp0"
 	},
 	{
 		"id": "ai-in-flutter-panel",
@@ -105,10 +82,7 @@
 		"kind": "talk",
 		"title": "Panel Discussion on AI in Flutter",
 		"note": "A panel at the Flutter Prague meetup",
-		"meta": "Flutter Prague · 31 Mar 2026",
-		"logo": "flutter.svg",
-		"logoHeight": 42,
-		"logoMono": true
+		"meta": "Flutter Prague · 31 Mar 2026"
 	},
 	{
 		"id": "rag-genkit-firebase",
@@ -117,10 +91,7 @@
 		"title": "Set up RAG with Genkit and Firebase in 15 minutes",
 		"note": "With Denis Valášek, on dev.to",
 		"meta": "Article · 3 Nov 2025",
-		"href": "https://dev.to/denisvalasek/set-up-rag-with-genkit-and-firebase-in-15-minutes-50b2",
-		"logo": "firebase.svg",
-		"logoHeight": 44,
-		"logoMono": true
+		"href": "https://dev.to/denisvalasek/set-up-rag-with-genkit-and-firebase-in-15-minutes-50b2"
 	},
 	{
 		"id": "genkit-demo-to-production",
@@ -128,10 +99,7 @@
 		"kind": "talk",
 		"title": "AI from demo to production with Firebase Genkit",
 		"note": "With Denis Valášek",
-		"meta": "DevFest.cz · 23 Oct 2025",
-		"logo": "gug.svg",
-		"logoHeight": 34,
-		"logoMono": true
+		"meta": "DevFest.cz · 23 Oct 2025"
 	},
 	{
 		"id": "scrollviews",
@@ -140,10 +108,7 @@
 		"title": "Under the Hood of ScrollViews",
 		"note": "FlutterCon Europe and mDevCamp",
 		"meta": "2025",
-		"href": "https://www.fluttercon.dev/speakers/dominik-%C5%A1imon%C3%ADk",
-		"logo": "mdevcamp.svg",
-		"logoHeight": 34,
-		"logoText": "mDevCamp"
+		"href": "https://www.fluttercon.dev/speakers/dominik-%C5%A1imon%C3%ADk"
 	},
 	{
 		"id": "empowering-flutter-ai",
@@ -151,9 +116,7 @@
 		"kind": "talk",
 		"title": "Empowering your Flutter app with AI",
 		"note": "DevFest Gela and GDG Wrocław",
-		"meta": "2024 – 2025",
-		"logo": "gdg.png",
-		"logoHeight": 24
+		"meta": "2024 – 2025"
 	},
 	{
 		"id": "genkit-devfest-croatia",
@@ -161,9 +124,6 @@
 		"kind": "talk",
 		"title": "Unlocking Innovation with Firebase Genkit",
 		"note": "In Zagreb",
-		"meta": "DevFest Croatia · 25 Oct 2024",
-		"logo": "firebase.svg",
-		"logoHeight": 44,
-		"logoMono": true
+		"meta": "DevFest Croatia · 25 Oct 2024"
 	}
 ]

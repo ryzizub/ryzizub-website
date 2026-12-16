@@ -1,17 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import { sized } from '../lib/assets';
 import type { IconName } from '../lib/icons';
 import config from '../site.config';
 import Icon from './Icon';
 import SectionHead from './SectionHead.astro';
 
-const talks = await Promise.all(
-	(await getCollection('talks'))
-		.sort((a, b) => a.data.order - b.data.order)
-		.map(async ({ data }) => ({ ...data, image: await sized(data.logo, { height: data.logoHeight }) })),
-);
-const { title, intro } = config.sections.talks;
+const talks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order).map(({ data }) => data);
+const { title, intro, more } = config.sections.talks;
 const { countries, stages } = config.speaking;
 const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: string }> = {
 	talk: { icon: 'mic', label: 'Talk' },
@@ -22,190 +17,130 @@ const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: strin
 
 <section id="talks" class="sec w">
 	<SectionHead command="/talks" title={title} intro={intro} />
-	<div class="tg">
+	<ul class="ls">
 		{
 			talks.map((talk) => {
 				const Tag = talk.href ? 'a' : 'div';
 				return (
-					<Tag class="tc" href={talk.href}>
-						<span class="pv" aria-hidden="true">
-							<img
-								class:list={{ mono: talk.logoMono }}
-								src={talk.image.src}
-								srcset={talk.image.srcset}
-								height={talk.image.height}
-								width={talk.image.width}
-								alt=""
-								loading="lazy"
-								decoding="async"
-							/>
-							{talk.logoText && <span class="pvt">{talk.logoText}</span>}
-							{talk.kind === 'video' && (
-								<i class="pl">
-									<Icon name="play" />
-								</i>
-							)}
-						</span>
-						<span class="ey">
-							<Icon name={kinds[talk.kind].icon} />
-							<span>{talk.meta}</span>
-						</span>
-						<span class="sr">{kinds[talk.kind].label}: </span>
-						<b>{talk.title}</b>
-						<em>{talk.note}</em>
-						{talk.href && (
-							<span class="go" aria-hidden="true">
-								<Icon name="arrow" />
+					<li>
+						<Tag class="tk" href={talk.href}>
+							<span class="ti">
+								<span class="sr">{kinds[talk.kind].label}: </span>
+								<b>{talk.title}</b>
+								<em>{talk.note}</em>
 							</span>
-						)}
-					</Tag>
+							<span class="mt">
+								<Icon name={kinds[talk.kind].icon} />
+								<span>{talk.meta}</span>
+							</span>
+							{talk.href && (
+								<span class="go" aria-hidden="true">
+									<Icon name="arrow" />
+								</span>
+							)}
+						</Tag>
+					</li>
 				);
 			})
 		}
-		<div class="nx" style={`--s3: ${3 - (talks.length % 3)}; --s2: ${2 - (talks.length % 2)}`}>
-			<h3>In person in {countries.length} countries</h3>
-			<ul class="cty" aria-label="Countries">
-				{countries.map((country) => <li>{country}</li>)}
-			</ul>
-			<p class="ev">Stages include {stages}</p>
-			<a class="btn" href={`mailto:${config.person.email}`}>Invite me to speak<span class="key" aria-hidden="true"><Icon name="enter" /></span></a>
-		</div>
+	</ul>
+	<p class="more">{more}</p>
+	<div class="nx">
+		<h3>In person in {countries.length} countries</h3>
+		<ul class="cty" aria-label="Countries">
+			{countries.map((country) => <li>{country}</li>)}
+		</ul>
+		<p class="ev">Stages include {stages}</p>
+		<a class="btn" href={`mailto:${config.person.email}`}>Invite me to speak<span class="key" aria-hidden="true"><Icon name="enter" /></span></a>
 	</div>
 </section>
 
 <style>
-	.tg {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 20px;
+	/* A list, newest first: when and where on the left, what on the right. */
+	.ls {
+		border-top: 1px solid var(--line);
 	}
 
-	.tc {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		min-height: 210px;
-		padding: 22px 22px 20px;
-		border: 1px solid var(--line);
-		border-radius: 22px;
+	.ls li {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.tk {
+		display: grid;
+		grid-template-columns: 270px minmax(0, 1fr) 22px;
+		grid-template-areas: 'mt ti go';
+		align-items: baseline;
+		column-gap: 24px;
+		padding: 18px 14px;
+		color: var(--ink);
+		transition: background-color 0.18s;
+	}
+
+	a.tk:hover {
 		background: var(--pan);
 		color: var(--ink);
-		overflow: hidden;
-		transition:
-			background-color 0.18s,
-			border-color 0.18s,
-			transform 0.25s cubic-bezier(0.2, 1, 0.3, 1);
 	}
 
-	a.tc:hover {
-		border-color: var(--edge);
-		background: #1c2026;
-		color: var(--ink);
-		transform: translateY(-2px);
-	}
-
-	/* The preview: the logo of the event or publisher, white on the same dark surface for all. */
-	.pv {
-		position: relative;
+	.ti {
+		grid-area: ti;
 		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 10px;
-		height: 118px;
-		margin: -22px -22px 16px;
-		border-bottom: 1px solid var(--line);
-		background: var(--low);
+		flex-direction: column;
+		gap: 4px;
 	}
 
-	.pv img {
-		width: auto;
-		max-width: 72%;
-		transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
-	}
-
-	.pv img.mono {
-		filter: brightness(0) invert(1);
-		opacity: 0.88;
-	}
-
-	a.tc:hover .pv img {
-		transform: scale(1.04);
-	}
-
-	.pvt {
-		font-size: 22px;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-	}
-
-	.pl {
-		position: absolute;
-		right: 12px;
-		bottom: 12px;
-		display: grid;
-		place-items: center;
-		width: 34px;
-		height: 34px;
-		border-radius: 50%;
-		background: var(--acc);
-		color: var(--dark);
-	}
-
-	.pl :global(svg) {
-		width: 15px;
-		height: 15px;
-		margin-left: 2px;
-		fill: currentColor;
-		stroke: none;
-	}
-
-	.ey {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin-bottom: 10px;
-		font-family: var(--mono);
-		font-size: 12.5px;
-		font-variant-numeric: tabular-nums;
-		color: var(--mut);
-	}
-
-	.ey :global(svg) {
-		width: 16px;
-		height: 16px;
-	}
-
-	.tc b {
+	.ti b {
 		font-size: 18px;
 		font-weight: 600;
 		line-height: 1.3;
 		letter-spacing: -0.01em;
 	}
 
-	.tc em {
-		font-size: 14.5px;
+	.ti em {
+		font-size: 15px;
 		font-style: normal;
 		line-height: 1.4;
 		color: var(--mut);
 	}
 
-	.tc .go {
-		margin-top: auto;
-		padding-top: 10px;
-		align-self: flex-end;
+	.mt {
+		grid-area: mt;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-family: var(--mono);
+		font-size: 13.5px;
+		font-variant-numeric: tabular-nums;
+		color: var(--mut);
 	}
 
-	a.tc:hover .go {
+	.mt :global(svg) {
+		flex: none;
+		width: 16px;
+		height: 16px;
+	}
+
+	.tk .go {
+		grid-area: go;
+		align-self: center;
+	}
+
+	a.tk:hover .go {
 		color: var(--acc);
 		transform: translateX(3px);
 	}
 
-	/* The speaking card fills what the talks leave of the last row (--s3 of three columns, --s2 of two). */
+	.more {
+		margin-top: 18px;
+		padding-inline: 14px;
+		font-size: 15px;
+		color: var(--mut);
+	}
+
 	.nx {
-		grid-column: span var(--s3);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
+		margin-top: 40px;
 		padding: 24px 26px 28px;
 		border: 1px solid var(--line);
 		border-radius: 22px;
@@ -242,39 +177,27 @@ const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: strin
 		color: var(--mut);
 	}
 
-	.nx .btn {
-		margin-top: auto;
-	}
-
-	@container (max-width: 900px) {
-		.tg {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	/* Narrower: what first, then when and where under it. */
+	@container (max-width: 760px) {
+		.tk {
+			grid-template-columns: minmax(0, 1fr) 22px;
+			grid-template-areas:
+				'ti go'
+				'mt go';
+			row-gap: 10px;
+			padding: 16px 4px;
 		}
 
-		.nx {
-			grid-column: span var(--s2);
-		}
-	}
-
-	@container (max-width: 560px) {
-		.tg {
-			grid-template-columns: minmax(0, 1fr);
+		.more {
+			padding-inline: 4px;
 		}
 
-		.tc {
-			min-height: 0;
-		}
-
-		.pv {
-			height: 84px;
+		.mt {
+			font-size: 13px;
 		}
 	}
 
 	@container (max-width: 520px) {
-		.ey {
-			font-size: 13px;
-		}
-
 		.nx .btn {
 			display: flex;
 			align-self: stretch;

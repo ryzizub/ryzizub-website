@@ -85,6 +85,8 @@ const config = {
 			title: 'Talks and articles.',
 			intro:
 				'50+ talks on Flutter, Firebase and AI agents, and the write-ups that go with them. Want me to speak at your event? Email me.',
+			/** Under the list: it shows only recent years. */
+			more: 'These are the last few years. There were more before them, 50+ in all.',
 		},
 		contact: {
 			title: 'Building something? Say hi',
