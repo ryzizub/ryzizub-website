@@ -11,7 +11,7 @@
 		"id": "flutter-plugin",
 		"order": 2,
 		"name": "Very Good AI Flutter Plugin",
-		"description": "Teaches coding agents our Flutter and Dart standards: architecture, testing, accessibility, state management and more.",
+		"description": "Teaches coding agents our Flutter and Dart standards: architecture, testing, accessibility and state management.",
 		"kind": "Claude Code plugin",
 		"href": "https://github.com/VeryGoodOpenSource/vgv-ai-flutter-plugin"
 	},

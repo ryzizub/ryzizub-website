@@ -1,6 +1,6 @@
 # ryzizub.com
 
-The personal site of Dominik Šimoník, a mobile developer who ships. One static page that works like a command palette: type `/build`, pick what you need.
+The personal site of Dominik Šimoník, a mobile developer who learns by building. One static page that works like a command palette: type `/build`, pick what you need.
 
 [![Verify](https://github.com/ryzizub/ryzizub-website/actions/workflows/verify.yml/badge.svg)](https://github.com/ryzizub/ryzizub-website/actions/workflows/verify.yml)
 [![Live](https://img.shields.io/badge/live-ryzizub.com-ff7a2f)](https://ryzizub.com)
