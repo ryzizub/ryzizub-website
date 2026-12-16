@@ -152,10 +152,6 @@ button {
 	transform: none;
 }
 
-.o {
-	color: var(--acc);
-}
-
 .ico {
 	fill: none;
 	stroke: currentColor;

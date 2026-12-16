@@ -29,8 +29,7 @@ const { person } = config;
 	</figure>
 
 	<div class="wd cred">
-		<p class="m">Credentials</p>
-		<ul>
+		<ul aria-label="Credentials">
 			{
 				credentials.map((credential) => (
 					<li>
@@ -48,11 +47,10 @@ const { person } = config;
 	</div>
 
 	<a class="wd spk" href={`mailto:${person.email}`}>
-		<span class="m">Speaking</span>
 		<span class="n">{person.talks}</span>
 		<span class="u">talks</span>
 		<span class="t">
-			<span><small>Got a stage?</small><b>Invite me to speak</b></span>
+			<b>Invite me to speak</b>
 			<span class="fgo" aria-hidden="true"><Icon name="arrow" /></span>
 		</span>
 	</a>
@@ -99,13 +97,6 @@ const { person } = config;
 
 	a.wd:hover {
 		transform: translateY(-3px);
-	}
-
-	.m {
-		font-family: var(--mono);
-		font-size: 13px;
-		font-weight: 500;
-		text-transform: lowercase;
 	}
 
 	.fgo {
@@ -168,17 +159,12 @@ const { person } = config;
 		color: var(--dark);
 	}
 
-	.cred .m {
-		color: var(--light-ink);
-	}
-
 	.cred ul {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-evenly;
 		gap: 12px;
-		margin-top: 10px;
 	}
 
 	.cred li {
@@ -252,16 +238,8 @@ const { person } = config;
 		border-top: 1px solid rgba(16, 18, 20, 0.3);
 	}
 
-	.t small {
-		display: block;
-		font-family: var(--mono);
-		font-size: 13px;
-		text-transform: lowercase;
-	}
-
 	.t b {
 		display: block;
-		margin-top: 3px;
 		font-size: 19px;
 		font-weight: 600;
 		line-height: 1.2;

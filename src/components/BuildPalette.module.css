@@ -116,10 +116,10 @@
 }
 
 .description {
-	max-width: 26em;
-	font-size: 22px;
-	line-height: 1.45;
-	letter-spacing: -0.01em;
+	max-width: 24em;
+	font-size: clamp(22px, 2.4cqw, 30px);
+	line-height: 1.35;
+	letter-spacing: -0.015em;
 }
 
 /* The action bar along the bottom: who he is on the left, the main action on the right. */

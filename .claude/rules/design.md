@@ -22,8 +22,11 @@ first and the board after, or ask; never let them drift silently.
 - Section headings carry their command inline (`/apps Shipped apps.`). No
   label or eyebrow above a heading, and nothing above the hero palette: the
   positioning line sits on the palette's action bar, beside the main action.
-- No fake code in prose: no `#` comments. Small labels (credentials, speaking,
-  track record) are lowercase mono, never uppercase with wide tracking.
+- No fake code in prose: no `#` comments. No kicker or small label above
+  something that already says what it is (a tag goes below, with the
+  details). Small mono labels are never uppercase with wide tracking.
+- The accent never colours a single character for effect (no orange full
+  stop) and never becomes a decorative border.
 - Logos sit on the same dark chip; logos drawn for light backgrounds are shown
   in white (`mono` in the JSON).
 - Layout and type size from the page container (`.pg`, container queries and

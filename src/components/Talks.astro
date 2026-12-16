@@ -62,8 +62,7 @@ const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: strin
 				);
 			})
 		}
-		<div class="nx">
-			<span class="st"><i aria-hidden="true"></i>on stage</span>
+		<div class="nx" style={`--s3: ${3 - (talks.length % 3)}; --s2: ${2 - (talks.length % 2)}`}>
 			<h3>In person in {countries.length} countries</h3>
 			<ul class="cty" aria-label="Countries">
 				{countries.map((country) => <li>{country}</li>)}
@@ -201,25 +200,20 @@ const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: strin
 		transform: translateX(3px);
 	}
 
-	/* The speaking card closes the grid across two columns. */
+	/* The speaking card fills what the talks leave of the last row (--s3 of three columns, --s2 of two). */
 	.nx {
-		grid-column: span 2;
+		grid-column: span var(--s3);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		padding: 24px 26px 28px;
-		border: 1px solid var(--acc);
+		border: 1px solid var(--line);
 		border-radius: 22px;
 		background: var(--pan);
 		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 	}
 
-	.nx .st {
-		color: var(--acc);
-	}
-
 	.nx h3 {
-		margin-top: 26px;
 		font-size: clamp(24px, 2.4cqw, 30px);
 		font-weight: 600;
 		line-height: 1.15;
@@ -258,7 +252,7 @@ const kinds: Record<'talk' | 'video' | 'article', { icon: IconName; label: strin
 		}
 
 		.nx {
-			grid-column: auto;
+			grid-column: span var(--s2);
 		}
 	}
 
