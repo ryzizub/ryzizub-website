@@ -16,7 +16,7 @@ const mailto = `mailto:${person.email}`;
 			</span>
 		</p>
 		<div class="ct">
-			<h2 id="contact-title">{config.sections.contact.title}<span class="o">.</span></h2>
+			<h2 id="contact-title">{config.sections.contact.title}.</h2>
 			<div class="act">
 				<a class="btn" href={mailto}>Contact me<span class="key" aria-hidden="true"><Icon name="enter" /></span></a>
 				<a class="mail" href={mailto}>{person.email}</a>
@@ -61,6 +61,7 @@ const mailto = `mailto:${person.email}`;
 		font-weight: 600;
 		line-height: 1.08;
 		letter-spacing: -0.03em;
+		text-wrap: balance;
 	}
 
 	.act {

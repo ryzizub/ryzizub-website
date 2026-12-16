@@ -22,6 +22,26 @@
 	--light-ink: #454b54;
 	--mono: var(--font-mono), ui-monospace, monospace;
 	--sans: var(--font-sans), system-ui, sans-serif;
+	/* A damped spring (about 4 % overshoot) for things that move to a new place: run it for 0.5 s. */
+	--spring: linear(
+		0,
+		0.062 4.2%,
+		0.203 8.3%,
+		0.375 12.5%,
+		0.544 16.7%,
+		0.692 20.8%,
+		0.812 25%,
+		0.902 29.2%,
+		0.965 33.3%,
+		1.005 37.5%,
+		1.027 41.7%,
+		1.038 50%,
+		1.029 58.3%,
+		1.016 66.7%,
+		1.006 75%,
+		1.001 83.3%,
+		1
+	);
 	/* Side padding of the content column; cqw resolves against the page container where it is used. */
 	--gutter: max(20px, 3.125cqw);
 	color-scheme: dark;
@@ -130,10 +150,6 @@ button {
 
 .skip:focus-visible {
 	transform: none;
-}
-
-.o {
-	color: var(--acc);
 }
 
 .ico {
@@ -297,7 +313,7 @@ button {
 	color: var(--soft);
 }
 
-/* A status with a dot: live pulses, proto is a ring. */
+/* A status with a dot: live has a halo, proto is a ring. */
 .st {
 	display: inline-flex;
 	align-items: center;
@@ -317,18 +333,11 @@ button {
 
 .st.live i {
 	box-shadow: 0 0 0 4px rgba(255, 122, 47, 0.22);
-	animation: live 2.2s ease-in-out infinite;
 }
 
 .st.proto i {
 	background: none;
 	box-shadow: inset 0 0 0 2px var(--acc);
-}
-
-@keyframes live {
-	50% {
-		box-shadow: 0 0 0 7px rgba(255, 122, 47, 0);
-	}
 }
 
 /* An arrow that nudges right on hover of its link. */

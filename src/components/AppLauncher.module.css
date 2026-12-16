@@ -9,11 +9,32 @@
 }
 
 .grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	align-content: start;
-	gap: 6px;
 	padding: 14px;
+}
+
+/* Tiles of one size, so the highlight can glide by column and row without measuring. */
+.tiles {
+	--gap: 6px;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	gap: var(--gap);
+	isolation: isolate;
+}
+
+.glide {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	height: calc((100% - (var(--rows) - 1) * var(--gap)) / var(--rows));
+	border-radius: 16px;
+	background: var(--hi);
+	box-shadow: inset 0 0 0 1px #343a44;
+	translate: calc(var(--c) * (100% + var(--gap))) calc(var(--r) * (100% + var(--gap)));
+	transition: translate 0.5s var(--spring);
 }
 
 .tile {
@@ -34,9 +55,9 @@
 	background: #1c2026;
 }
 
+/* The glide is the picked tile's background. */
 .tile.on {
-	background: var(--hi);
-	box-shadow: inset 0 0 0 1px #343a44;
+	background: none;
 }
 
 .tileIcon {
@@ -79,6 +100,20 @@
 	display: none;
 }
 
+/* The picked app rises in where the last one was. */
+.card {
+	transition:
+		opacity 0.3s ease,
+		translate 0.5s var(--spring);
+}
+
+@starting-style {
+	.card {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+
 .cardIcon {
 	width: 96px;
 	height: 96px;
@@ -118,8 +153,11 @@
 	}
 
 	.grid {
-		gap: 4px;
 		padding: 8px;
+	}
+
+	.tiles {
+		--gap: 4px;
 	}
 
 	.tile {

@@ -15,7 +15,7 @@
 		"name": "Path Compass",
 		"status": "MVP built",
 		"statusKind": "proto",
-		"description": "Reads where you stand and has an LLM generate a guide with a live compass. GenUI beyond chat.",
+		"description": "Reads where you stand, then an LLM generates the screen: a guide with a live compass.",
 		"stack": ["Flutter", "Dart Genkit", "A2UI", "Cloud Run"],
 		"art": "compass"
 	}

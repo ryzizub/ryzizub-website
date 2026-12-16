@@ -7,8 +7,8 @@ const config = {
 	person: {
 		name: 'Dominik Šimoník',
 		handle: 'ryzizub',
-		/** The positioning line above the palette. */
-		headline: 'Mobile developer who ships.',
+		/** The positioning line, on the action bar of the palette and the share card. */
+		headline: 'Mobile developer. I learn by building.',
 		role: 'Technical Delivery Lead',
 		company: 'Very Good Ventures',
 		city: 'Prague',
@@ -32,7 +32,7 @@ const config = {
 	},
 	site: {
 		url: 'https://ryzizub.com',
-		title: 'Dominik Šimoník · Mobile developer who ships',
+		title: 'Dominik Šimoník · Mobile developer, Flutter & Firebase GDE',
 		description:
 			'Technical Delivery Lead at Very Good Ventures, Flutter & Firebase GDE, DevFest.cz organizer and a speaker with 50+ talks. Mobile apps, AI tooling, websites and backends.',
 		locale: 'en',
@@ -85,9 +85,11 @@ const config = {
 			title: 'Talks and articles.',
 			intro:
 				'50+ talks on Flutter, Firebase and AI agents, and the write-ups that go with them. Want me to speak at your event? Email me.',
+			/** Under the list: it shows only recent years. */
+			more: 'These are the last few years. There were more before them, 50+ in all.',
 		},
 		contact: {
-			title: 'Building something? Say hi',
+			title: 'Want to talk Flutter, AI or a stage? Write me',
 		},
 	},
 	speaking: {

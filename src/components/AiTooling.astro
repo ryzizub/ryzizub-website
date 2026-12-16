@@ -20,14 +20,9 @@ const { title, intro } = config.sections.ai;
 			tools.map((tool) => (
 				<li>
 					<a class="tc" href={tool.href}>
-						<span class="hd">
-							<span class="ic" aria-hidden="true">
-								<Icon name="code" />
-							</span>
-							<span class="chip">{tool.kind}</span>
-						</span>
 						<b>{tool.name}</b>
 						<em>{tool.description}</em>
+						<span class="chip">{tool.kind}</span>
 						<span class="ft">
 							<span class="rp">
 								{tool.owner}/<wbr /><span class="nw">{tool.repo}</span>
@@ -43,10 +38,10 @@ const { title, intro } = config.sections.ai;
 	</ul>
 	<div class="tr">
 		<h3>Track record</h3>
-		<ol>
+		<ol style={`--n: ${milestones.length}`}>
 			{
-				milestones.map((milestone) => (
-					<li>
+				milestones.map((milestone, index) => (
+					<li style={`--k: ${index}`}>
 						<span class="yr">{milestone.year}</span>
 						<b>{milestone.title}</b>
 						<span class="dt">{milestone.detail}</span>
@@ -85,31 +80,10 @@ const { title, intro } = config.sections.ai;
 		transform: translateY(-2px);
 	}
 
-	.hd {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		margin-bottom: 14px;
-	}
-
-	.ic {
-		display: grid;
-		place-items: center;
-		width: 40px;
-		height: 40px;
-		border: 1px solid var(--line);
-		border-radius: 11px;
-		background: var(--tile);
-		color: var(--soft);
-	}
-
-	.ic :global(svg) {
-		width: 20px;
-		height: 20px;
-	}
-
+	/* What it is sits with where it lives, at the foot of the card. */
 	.chip {
+		align-self: flex-start;
+		margin-top: auto;
 		color: var(--soft);
 	}
 
@@ -121,6 +95,7 @@ const { title, intro } = config.sections.ai;
 	}
 
 	.tc em {
+		margin-bottom: 16px;
 		font-size: 14.5px;
 		font-style: normal;
 		line-height: 1.4;
@@ -132,8 +107,7 @@ const { title, intro } = config.sections.ai;
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px;
-		margin-top: auto;
-		padding-top: 18px;
+		padding-top: 12px;
 	}
 
 	.rp {
@@ -170,17 +144,29 @@ const { title, intro } = config.sections.ai;
 
 	h3 {
 		margin-bottom: 26px;
-		font-family: var(--mono);
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-		color: var(--mut);
+		font-size: 18px;
+		font-weight: 600;
+		letter-spacing: -0.01em;
 	}
 
+	/* The hairline is drawn on the list (--k of --n marks each year), so it can draw itself on scroll. */
 	ol {
+		position: relative;
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
+		isolation: isolate;
+	}
+
+	ol::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		right: 0;
+		left: 0;
+		z-index: -1;
+		height: 1px;
+		background: var(--edge);
+		transform-origin: 0 0;
 	}
 
 	ol li {
@@ -189,7 +175,6 @@ const { title, intro } = config.sections.ai;
 		flex-direction: column;
 		gap: 6px;
 		padding: 22px 20px 0 0;
-		border-top: 1px solid var(--line);
 	}
 
 	ol li::before {
@@ -231,10 +216,14 @@ const { title, intro } = config.sections.ai;
 			grid-template-columns: minmax(0, 1fr);
 		}
 
+		ol::before {
+			bottom: 0;
+			width: 1px;
+			height: auto;
+		}
+
 		ol li {
 			padding: 0 0 24px 26px;
-			border-top: 0;
-			border-left: 1px solid var(--line);
 		}
 
 		ol li:last-child {
@@ -254,6 +243,61 @@ const { title, intro } = config.sections.ai;
 
 		.tr {
 			padding: 22px 20px 24px;
+		}
+	}
+
+	/*
+	 * Scrolled into view, the hairline draws itself from the first year to the
+	 * last, and each year's dot pops in as the line reaches it. Driven by scroll,
+	 * not time, so it never runs on its own; without support or under reduced
+	 * motion the line is simply there.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			ol {
+				view-timeline: --track;
+			}
+
+			/* Longhands: the build would fold a shorthand and the timeline into one invalid shorthand. */
+			ol::before {
+				animation-name: track-draw;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: --track;
+				animation-range: cover 15% cover 45%;
+			}
+
+			ol li::before {
+				animation-name: track-dot;
+				animation-timing-function: var(--spring);
+				animation-fill-mode: both;
+				animation-timeline: --track;
+				animation-range: cover calc(15% + 30% * var(--k) / var(--n)) cover calc(20% + 30% * var(--k) / var(--n));
+			}
+
+			@container (max-width: 900px) {
+				ol::before {
+					animation-name: track-draw-down;
+				}
+			}
+		}
+	}
+
+	@keyframes track-draw {
+		from {
+			scale: 0 1;
+		}
+	}
+
+	@keyframes track-draw-down {
+		from {
+			scale: 1 0;
+		}
+	}
+
+	@keyframes track-dot {
+		from {
+			scale: 0;
 		}
 	}
 </style>

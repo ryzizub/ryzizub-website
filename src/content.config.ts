@@ -93,7 +93,7 @@ const quests = defineCollection({
 		order: z.number().int(),
 		name: z.string(),
 		status: z.string(),
-		/** live pulses, proto is a ring. */
+		/** live has a halo, proto is a ring. */
 		statusKind: z.enum(['live', 'proto']),
 		description: z.string(),
 		stack: z.array(z.string()),
@@ -113,12 +113,6 @@ const talks = defineCollection({
 		/** Event or channel, then the date, as shown. */
 		meta: z.string(),
 		href: z.url().optional(),
-		logo: asset,
-		logoHeight: z.number().int(),
-		/** The logo is drawn for light backgrounds and is shown in white. */
-		logoMono: z.boolean().default(false),
-		/** Words set next to a logo that is only a symbol. */
-		logoText: z.string().optional(),
 	}),
 });
 

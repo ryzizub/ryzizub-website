@@ -38,10 +38,10 @@
 	{
 		"id": "whole",
 		"order": 5,
-		"title": "The whole solution",
-		"arg": "the whole solution",
+		"title": "End to end",
+		"arg": "apps end to end",
 		"description": "Like DevFest.cz 2026: I built the website and the app on my own.",
-		"hint": "Idea to release",
+		"hint": "Flutter · Astro · Firebase",
 		"icon": "layers"
 	}
 ]

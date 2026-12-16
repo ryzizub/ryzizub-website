@@ -1,6 +1,6 @@
 # ryzizub.com
 
-The personal site of Dominik Šimoník, a mobile developer who ships. One static page that works like a command palette: type `/build`, pick what you need.
+The personal site of Dominik Šimoník, a mobile developer who learns by building. One static page that works like a command palette: type `/build`, pick what you need.
 
 [![Verify](https://github.com/ryzizub/ryzizub-website/actions/workflows/verify.yml/badge.svg)](https://github.com/ryzizub/ryzizub-website/actions/workflows/verify.yml)
 [![Live](https://img.shields.io/badge/live-ryzizub.com-ff7a2f)](https://ryzizub.com)
@@ -51,7 +51,7 @@ Copy lives in data, not in components. Every fact follows Dominik's Identity pag
 | Credentials                                 | `src/content/credentials.json` + a mark in `src/assets/logos/` |
 | Shipped apps                                | `src/content/apps.json` + an icon in `src/assets/apps/`   |
 | Side quests                                 | `src/content/quests.json`                                 |
-| Talks and articles                          | `src/content/talks.json` + a logo in `src/assets/logos/`  |
+| Talks and articles                          | `src/content/talks.json`                                  |
 | The logo strip                              | `src/content/logos.json`                                  |
 | The photo                                   | `src/assets/profile.jpeg`                                 |
 
