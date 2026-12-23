@@ -1,6 +1,6 @@
 # Bun installs the dependencies; Node runs the build.
 # Keep the tag in step with packageManager in package.json.
-FROM oven/bun:1.4.5 AS bun
+FROM oven/bun:1.5.0 AS bun
 
 # Stage 1: Build the application
 FROM node:26 AS build-stage
