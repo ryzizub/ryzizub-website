@@ -14,6 +14,7 @@ const LITERALS = [
 	/x\.com\/ryzizub/,
 	/primal\.net/,
 	/instagram\.com/,
+	/twitch\.tv/,
 ];
 const ALLOWED = new Set(['src/site.config.ts']);
 const EXTENSIONS = new Set(['.astro', '.ts', '.tsx', '.css']);
