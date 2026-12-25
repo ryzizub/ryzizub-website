@@ -6,6 +6,7 @@
 		"status": "in development",
 		"statusKind": "live",
 		"description": "ChordPro songbook for live performance. Follow Mode keeps the band in sync over Bluetooth, offline.",
+		"href": "https://refrane.app",
 		"stack": ["Flutter", "BLE", "ChordPro"],
 		"art": "refrane"
 	},

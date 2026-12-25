@@ -20,6 +20,8 @@ export const GET: APIRoute = async () => {
 
 	const talk = (t: CollectionEntry<'talks'>['data']) =>
 		`- ${t.href ? `[${t.title}](${t.href})` : t.title}: ${t.meta}. ${t.note}.`;
+	const quest = (q: CollectionEntry<'quests'>['data']) =>
+		`- ${q.href ? `[${q.name}](${q.href})` : q.name} (${q.status}): ${q.description} Stack: ${q.stack.join(', ')}.`;
 
 	const text = [
 		`# ${person.name}`,
@@ -54,7 +56,7 @@ export const GET: APIRoute = async () => {
 		'',
 		`## Side quests: ${sections.quests.title.replace(/\.$/, '')}`,
 		'',
-		...quests.map((q) => `- ${q.name} (${q.status}): ${q.description} Stack: ${q.stack.join(', ')}.`),
+		...quests.map(quest),
 		'',
 		`## ${sections.talks.title.replace(/\.$/, '')}`,
 		'',

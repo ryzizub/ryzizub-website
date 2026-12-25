@@ -96,6 +96,8 @@ const quests = defineCollection({
 		/** live has a halo, proto is a ring. */
 		statusKind: z.enum(['live', 'proto']),
 		description: z.string(),
+		/** Its website, once it has one. */
+		href: z.url().optional(),
 		stack: z.array(z.string()),
 		art: z.enum(['refrane', 'compass']),
 	}),
